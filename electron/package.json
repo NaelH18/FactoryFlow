@@ -1,0 +1,39 @@
+{
+  "name": "bts-projet-electron",
+  "version": "1.0.0",
+  "description": "Wrapper Electron pour l'application PHP de gestion d'usines",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "package-win": "electron-packager . \"Gestion d'Usines\" --platform=win32 --arch=x64 --out=dist --overwrite --icon=assets/app-icon.ico --asar",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  },
+  "build": {
+    "appId": "com.btsprojet.gestionusines",
+    "productName": "Gestion d'Usines",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app-icon.ico"
+    },
+    "nsis": {
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Gestion d'Usines"
+    }
+  }
+}
