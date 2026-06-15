@@ -113,6 +113,22 @@ $machines_a_surveiller = lister($connexion, "
     ORDER BY m.nom
     LIMIT 5
 ");
+
+/* ============================================================
+   5. SALAIRES PAR USINE (agrégats SUM et AVG)
+   ============================================================ */
+
+// Une ligne par usine : nombre de salariés, salaire moyen et salaire total.
+$salaires_par_usine = lister($connexion, "
+    SELECT u.nom        AS usine,
+           COUNT(e.id)  AS nb_salaries,
+           AVG(e.salaire) AS salaire_moyen,
+           SUM(e.salaire) AS salaire_total
+    FROM employes e
+    JOIN usines u ON e.usine_id = u.id
+    GROUP BY u.id, u.nom
+    ORDER BY u.nom
+");
 ?>
 
 <style>
@@ -286,6 +302,31 @@ $machines_a_surveiller = lister($connexion, "
                     </td>
                 </tr>
             <?php endif; ?>
+        </tbody>
+    </table>
+</div>
+
+<!-- Salaires par usine (tableau, agrégats SUM et AVG) -->
+<div class="card" style="margin-top: 30px;">
+    <h3>💰 Salaires par usine</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Usine</th>
+                <th>Nb salariés</th>
+                <th>Salaire moyen</th>
+                <th>Salaire total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($salaires_par_usine as $ligne): ?>
+                <tr>
+                    <td><?php echo esc($ligne['usine']); ?></td>
+                    <td><?php echo (int) $ligne['nb_salaries']; ?></td>
+                    <td><?php echo number_format($ligne['salaire_moyen'], 2, ',', ' '); ?> €</td>
+                    <td><?php echo number_format($ligne['salaire_total'], 2, ',', ' '); ?> €</td>
+                </tr>
+            <?php endforeach; ?>
         </tbody>
     </table>
 </div>
